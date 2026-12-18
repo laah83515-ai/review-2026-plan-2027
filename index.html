@@ -69,24 +69,7 @@ main{padding:28px 32px 80px;min-width:0}
 <style>
 .hero h1{font:700 clamp(28px,4.2vw,40px)/1.15 var(--display);color:var(--navy);margin:0 0 10px;text-wrap:balance}
 .hero p{color:var(--muted);max-width:62ch;margin:0 0 28px}
-.cards {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    max-width: 1400px;
-    width: 100%;
-}
-  @media (max-width: 1100px) {
-    .cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
-    .cards {
-        grid-template-columns: 1fr;
-    }
-}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:1000px}
 .card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:8px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px}
 .card h2{font:700 19px var(--display);color:var(--navy);margin:0}
 .card .tag{font:600 12px var(--display);color:var(--orange);letter-spacing:.05em}
@@ -128,9 +111,9 @@ main{padding:28px 32px 80px;min-width:0}
 <script>
 const SHEET='https://docs.google.com/spreadsheets/d/1qN0xFE3BPhj9nv_OEVNLZw4IHhniEn5EGL02QA4IecM/edit?gid=227669620#gid=227669620';
 const TEAMS=[
- {id:'bcm',short:'Chuyên môn',name:'Chuyên môn (BCM)',desc:'Review hoạt động chuyên môn 2026: học viên, điểm sân, First Team, coach. Kèm kế hoạch và KPI 2027.',h2:true},
- {id:'mkt',short:'Marketing',name:'Marketing (MKT)',desc:'Review Marketing 2026: kênh truyền thông, quảng cáo, tuyển sinh, content và giải pháp.',h2:false},
- {id:'hcns',short:'Hành chính nhân sự',name:'Hành chính nhân sự (HCNS)',desc:'Review HCNS 2026: tuyển dụng, nghỉ việc, kỷ luật, chi phí lương và đề xuất cho 2027.',h2:true},
+ {id:'bcm',short:'Chuyên môn',name:'Chuyên môn (BCM)',desc:'Review hoạt động chuyên môn 2026: học viên, điểm sân, First Team, coach. Kèm kế hoạch và KPI 2027.',h2:true,doc:'https://docs.google.com/document/d/11st7QeL79nYBi72UdOWm0xOMF4zQdnFz/edit#heading=h.37atrx64l3pa'},
+ {id:'mkt',short:'Marketing',name:'Marketing (MKT)',desc:'Review Marketing 2026: kênh truyền thông, quảng cáo, tuyển sinh, content và giải pháp.',h2:false,doc:'https://docs.google.com/document/d/14RCcDBHa81EGsyJwgWChCuuxlCxIdkKv/edit'},
+ {id:'hcns',short:'Hành chính nhân sự',name:'Hành chính nhân sự (HCNS)',desc:'Review HCNS 2026: tuyển dụng, nghỉ việc, kỷ luật, chi phí lương và đề xuất cho 2027.',h2:true,doc:'https://docs.google.com/document/d/1RRljlrQ_U991XggIacgtOgaEM03bc7pBB2MFfeh2oRU/edit?tab=t.0'},
  {id:'sales',short:'Sales',name:'Sales',desc:'Số liệu Sales 2025 so với 2026: học sinh, học thử, tái khóa, doanh thu theo điểm sân và Merchandise.',h2:false,sheet:SHEET}
 ];
 const $=s=>document.querySelector(s), cache={};
@@ -162,7 +145,7 @@ async function home(){
    <p>Chọn team để đọc bài review đầy đủ, hoặc bấm thẳng vào một mục bên dưới để nhảy tới đúng phần đó.</p></section>
    <div class="cards">`+TEAMS.map((t,i)=>{
      const list=secs[t.id].slice(0,6).map(h=>`<li><a href="#${h.id}">${esc(h.textContent.trim())}</a></li>`).join('');
-     return `<article class="card"><span class="tag">TEAM ${i+1}</span><h2>${t.name}</h2><p>${t.desc}</p><ul>${list}</ul><a class="open" href="#${t.id}">Mở bài review</a>${t.sheet?`<a class="open alt" href="${t.sheet}" target="_blank" rel="noopener">Mở Google Sheet số liệu</a>`:''}</article>`}).join('')+`</div>`;
+     return `<article class="card"><span class="tag">TEAM ${i+1}</span><h2>${t.name}</h2><p>${t.desc}</p><ul>${list}</ul><a class="open" href="#${t.id}">Mở bài review</a>${t.doc?`<a class="open alt" href="${t.doc}" target="_blank" rel="noopener">Mở Google Doc báo cáo</a>`:''}${t.sheet?`<a class="open alt" href="${t.sheet}" target="_blank" rel="noopener">Mở Google Sheet số liệu</a>`:''}</article>`}).join('')+`</div>`;
   document.title='HNBA review 2026 và plan 2027'; scrollTo(0,0);
 }
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
