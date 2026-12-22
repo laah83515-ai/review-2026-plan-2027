@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HNBA review 2026 và plan 2027</title>
-<meta name="claude:search" content="Trang tổng hợp báo cáo review năm 2026 và kế hoạch 2027 của Học viện bóng rổ Hà Nội HNBA. Trang chủ có ba thẻ cho ba team là Chuyên môn, Marketing và Hành chính nhân sự; bấm vào thẻ để đọc đầy đủ bài review, có mục lục bên trái để nhảy tới từng phần. Giao diện kiểu tài liệu nội bộ, màu xanh navy và cam.">
+<meta name="claude:search" content="Trang tổng hợp báo cáo review năm 2026 và kế hoạch 2027 của Học viện bóng rổ Hà Nội HNBA. Trang chủ có bốn thẻ cho bốn team là Chuyên môn, Marketing, Hành chính nhân sự và Sales; bấm vào thẻ để đọc đầy đủ bài review, có mục lục bên trái để nhảy tới từng phần. Giao diện kiểu tài liệu nội bộ, màu xanh navy và cam.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -126,12 +126,12 @@ main{padding:28px 32px 80px;min-width:0}
 </style>
 
 <script>
-const SHEET='https://docs.google.com/spreadsheets/d/1qN0xFE3BPhj9nv_OEVNLZw4IHhniEn5EGL02QA4IecM/edit?gid=227669620#gid=227669620';
+const SHEET='https://docs.google.com/spreadsheets/d/1qN0xFE3BPhj9nv_OEVNLZw4IHhniEn5EGL02QA4IecM/edit?gid=892491042#gid=892491042';
 const TEAMS=[
- {id:'bcm',short:'Chuyên môn',name:'Chuyên môn (BCM)',desc:'Review hoạt động chuyên môn 2026: học viên, điểm sân, First Team, coach. Kèm kế hoạch và KPI 2027.',h2:true,doc:'https://docs.google.com/document/d/11st7QeL79nYBi72UdOWm0xOMF4zQdnFz/edit#heading=h.37atrx64l3pa'},
+ {id:'bcm',short:'Chuyên môn',name:'Chuyên môn (BCM)',desc:'Review hoạt động chuyên môn 2026: học viên, điểm sân, First Team, coach. Kèm kế hoạch và KPI 2027.',h2:true,doc:'https://docs.google.com/document/d/1bBiOMpcppww1BluuiXtbJSzuZryx3kdk/edit#heading=h.qlc50jc3ygld'},
  {id:'mkt',short:'Marketing',name:'Marketing (MKT)',desc:'Review Marketing 2026: kênh truyền thông, quảng cáo, tuyển sinh, content và giải pháp.',h2:false,doc:'https://docs.google.com/document/d/14RCcDBHa81EGsyJwgWChCuuxlCxIdkKv/edit'},
  {id:'hcns',short:'Hành chính nhân sự',name:'Hành chính nhân sự (HCNS)',desc:'Review HCNS 2026: tuyển dụng, nghỉ việc, kỷ luật, chi phí lương và đề xuất cho 2027.',h2:true,doc:'https://docs.google.com/document/d/1RRljlrQ_U991XggIacgtOgaEM03bc7pBB2MFfeh2oRU/edit?tab=t.0'},
- {id:'sales',short:'Sales',name:'Sales',desc:'Số liệu Sales 2025 so với 2026: học sinh, học thử, tái khóa, doanh thu theo điểm sân và Merchandise.',h2:false,sheet:SHEET}
+ {id:'sales',short:'Sales',name:'Sales',desc:'Số liệu Sales 2025 so với 2026: học sinh, học thử, tái khóa, doanh thu theo điểm sân, nhận xét từng cơ sở, kế hoạch 2027 và Merchandise.',h2:true,sheet:SHEET}
 ];
 const $=s=>document.querySelector(s), cache={};
 const KEY=[ ['bcm',['PHẦN I.','PHẦN II.']], ['mkt',[]], ['hcns',[]] ];
